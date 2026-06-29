@@ -1,56 +1,381 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinTrack Pro | Login</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack Pro — Personal Finance Tracker</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Top Sticky Navigation Bar -->
+  <header class="app-navbar">
+    <div class="logo-container" id="nav-logo">
+      <div class="logo-icon">F</div>
+      <span class="logo-text">FinTrack Pro</span>
+    </div>
+    
+    <nav class="nav-links">
+      <a href="#" class="nav-link active" data-page="dashboard-page">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-link" data-page="settings-page">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.991l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.645-.869l.214-1.28z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    
+    <div class="nav-actions">
+      <button class="btn btn-primary add-transaction-btn" id="nav-add-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 16px; height: 16px;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>Add Transaction</span>
+      </button>
+      <div class="nav-user-badge">
+        <div class="user-avatar" id="nav-avatar">U</div>
+        <span class="nav-username">User</span>
+      </div>
+      <button class="logout-btn" title="Log Out" aria-label="Log Out">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+      </button>
+    </div>
+  </header>
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="auth.css" />
-  </head>
-
-  <body>
-    <div class="auth-container">
-      <div class="auth-card">
-        <h1>FinTrack Pro</h1>
-        <p class="subtitle">Welcome back! Login to manage your finances.</p>
-
-        <form class="login-form">
-          <div class="form-group">
-            <label>Email</label>
-            <input
-              type="email"
-              class="login-email"
-              placeholder="Enter your email"
-            />
+  <!-- Main View Container -->
+  <main>
+    
+    <!-- AUTH VIEW: LOGIN & REGISTER PANEL -->
+    <section id="auth-page" class="view-section">
+      <div class="auth-wrapper">
+        <div class="auth-card-wrapper">
+          
+          <!-- Login Card -->
+          <div class="auth-card" id="login-card">
+            <div class="auth-header">
+              <div class="logo-icon">F</div>
+              <h1>FinTrack Pro</h1>
+              <p>Welcome back! Log in to manage your budget.</p>
+            </div>
+            <form class="auth-form" id="login-form-el">
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <div class="auth-footer">
+              <p>Don't have an account? <a href="#" id="to-register">Register</a></p>
+            </div>
           </div>
-
-          <div class="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              class="login-password"
-              placeholder="Enter your password"
-            />
+          
+          <!-- Register Card -->
+          <div class="auth-card" id="register-card">
+            <div class="auth-header">
+              <div class="logo-icon">F</div>
+              <h1>Create Account</h1>
+              <p>Join FinTrack Pro to optimize your cash flow.</p>
+            </div>
+            <form class="auth-form" id="register-form-el">
+              <div class="form-group">
+                <label for="register-name">Display Name</label>
+                <input type="text" id="register-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input type="email" id="register-email" placeholder="you@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" placeholder="Create password" required>
+              </div>
+              <div class="form-group">
+                <label for="register-confirm-password">Confirm Password</label>
+                <input type="password" id="register-confirm-password" placeholder="Verify password" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+            <div class="auth-footer">
+              <p>Already have an account? <a href="#" id="to-login">Login</a></p>
+            </div>
           </div>
+          
+        </div>
+      </div>
+    </section>
 
-          <button type="submit" class="btn-primary login-btn">Login</button>
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-page" class="view-section">
+      <div class="dashboard-grid">
+        
+        <!-- Summary Statistics Cards -->
+        <div class="summary-cards-grid">
+          
+          <!-- Card: Current Balance -->
+          <div class="info-card info-card-balance">
+            <div class="card-icon-container">💰</div>
+            <div class="card-details">
+              <span class="title">Current Balance</span>
+              <div class="info-card-value">
+                <span class="info-card-currency">$</span><span class="current-balance-amount">0</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Card: Total Income -->
+          <div class="info-card info-card-income">
+            <div class="card-icon-container">📈</div>
+            <div class="card-details">
+              <span class="title">Total Income</span>
+              <div class="info-card-value">
+                <span class="info-card-currency">$</span><span class="total-income-amount">0</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Card: Total Expense -->
+          <div class="info-card info-card-expense">
+            <div class="card-icon-container">📉</div>
+            <div class="card-details">
+              <span class="title">Total Expenses</span>
+              <div class="info-card-value">
+                <span class="info-card-currency">$</span><span class="total-expense-amount">0</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Card: Total Transactions -->
+          <div class="info-card info-card-count">
+            <div class="card-icon-container">🔢</div>
+            <div class="card-details">
+              <span class="title">Transactions</span>
+              <div class="info-card-value">
+                <span class="total-transaction-amount">0</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Chart & Monthly Summary Split -->
+        <div class="dashboard-middle-layout">
+          
+          <!-- Bar Chart Panel -->
+          <div class="panel-card chart-panel">
+            <h2>Weekly Cash Flow</h2>
+            <div class="chart-container">
+              <canvas id="cash-flow-chart-canvas"></canvas>
+            </div>
+          </div>
+          
+          <!-- Monthly Summary Stats -->
+          <div class="panel-card monthly-summary-panel">
+            <h2 class="monthly-summary-label">Monthly Summary</h2>
+            <div class="monthly-summary-list">
+              <div class="monthly-summary-item">
+                <span class="monthly-item-label">Net Inflow</span>
+                <span class="monthly-value monthly-net-amount income-text">$0.00</span>
+              </div>
+              <div class="monthly-summary-item">
+                <span class="monthly-item-label">Month Income</span>
+                <span class="monthly-value monthly-income-amount income-text">$0.00</span>
+              </div>
+              <div class="monthly-summary-item">
+                <span class="monthly-item-label">Month Expenses</span>
+                <span class="monthly-value monthly-expense-amount expense-text">$0.00</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Transaction Table & Filters -->
+        <div class="panel-card transactions-panel">
+          <div class="transactions-toolbar">
+            <h2>Transaction Ledger</h2>
+            
+            <div class="search-and-filters">
+              <!-- Search box -->
+              <div class="search-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="search-icon">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="search-input" placeholder="Search description, category...">
+              </div>
+              
+              <!-- Filter segment -->
+              <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="income">Income</button>
+                <button class="filter-btn" data-filter="expense">Expense</button>
+              </div>
+              
+              <!-- CSV Export button -->
+              <button class="btn btn-secondary export-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 16px; height: 16px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Table -->
+          <div class="table-responsive-wrapper">
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody class="transaction-table-body">
+                <!-- Dynamically Rendered Rows or Empty State -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="settings-page" class="view-section">
+      <div class="panel-card settings-card">
+        <h2>Account Settings</h2>
+        
+        <form class="settings-form">
+          <div class="form-group">
+            <label for="profile-name">Display Username</label>
+            <input type="text" id="profile-name" placeholder="John Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="currency">Local Currency</label>
+            <select id="currency">
+              <option value="USD">USD — United States Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — Great British Pound (£)</option>
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="JPY">JPY — Japanese Yen (¥)</option>
+            </select>
+          </div>
+          
+          <!-- Custom Toggle switch for Dark Mode -->
+          <div class="form-group toggle-group">
+            <div>
+              <span class="switch-label">Dark Theme</span>
+              <p class="switch-subtext">Enable dark colors for high-contrast reading.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="dark-mode">
+              <span class="slider"></span>
+            </label>
+          </div>
+          
+          <div class="settings-actions">
+            <button type="button" class="btn btn-secondary reset-btn">Reset All Data</button>
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+          </div>
         </form>
+      </div>
+    </section>
+    
+  </main>
 
-        <p class="bottom-text">
-          Don't have an account?
-          <a href="register.html">Register</a>
-        </p>
+  <!-- ADD TRANSACTION MODAL OVERLAY -->
+  <div class="modal-overlay" id="transaction-modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Add Transaction</h2>
+        <button class="close-modal-btn" aria-label="Close modal">✕</button>
+      </div>
+      
+      <form class="transaction-form">
+        <div class="form-group">
+          <label for="modal-tx-type">Transaction Type</label>
+          <select id="modal-tx-type" class="transaction-type">
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="modal-tx-desc">Description</label>
+          <input type="text" id="modal-tx-desc" class="transaction-description" placeholder="e.g. Salary pay, Grocery shop" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modal-tx-amount">Amount</label>
+          <input type="number" id="modal-tx-amount" class="transaction-amount" step="0.01" min="0.01" placeholder="0.00" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modal-tx-date">Date</label>
+          <input type="date" id="modal-tx-date" class="transaction-date" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modal-tx-cat">Category</label>
+          <select id="modal-tx-cat" class="transaction-category">
+            <!-- Dynamically populated from JS array -->
+          </select>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL OVERLAY -->
+  <div class="modal-overlay" id="confirm-overlay">
+    <div class="modal-card">
+      <span class="confirm-icon">⚠️</span>
+      <h3 class="font-semibold" style="font-size: 1.15rem; color: var(--ink);">Verification Required</h3>
+      <p id="confirm-message">Are you sure you want to perform this action?</p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-no-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-yes-btn">Confirm</button>
       </div>
     </div>
+  </div>
 
-    <script src="auth.js"></script>
-  </body>
+  <!-- TOAST NOTIFICATION STACK CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- Javascript Modules -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/chart.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
 </html>
